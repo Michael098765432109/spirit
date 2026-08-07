@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spirit &amp; Lluvia — Una historia de amor en el cañón</title>
+<meta name="description" content="Una página web romántica y animada sobre Spirit y Lluvia, dos caballos indomables que se eligieron en libertad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Mulish:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="loader-horse" width="90" height="70" viewBox="0 0 90 70" fill="none" aria-hidden="true">
+    <ellipse cx="45" cy="45" rx="22" ry="20" fill="currentColor" opacity="0.9"/>
+    <ellipse cx="20" cy="22" rx="9" ry="11" fill="currentColor" opacity="0.7"/>
+    <ellipse cx="70" cy="22" rx="9" ry="11" fill="currentColor" opacity="0.7"/>
+    <ellipse cx="34" cy="10" rx="7" ry="9" fill="currentColor" opacity="0.6"/>
+    <ellipse cx="56" cy="10" rx="7" ry="9" fill="currentColor" opacity="0.6"/>
+  </svg>
+  <p class="loader-text">abriendo el cañón&hellip;</p>
+  <span class="loader-bar"><span></span></span>
+</div>
+
+<!-- ============ AMBIENT FIREFLY CANVAS ============ -->
+<canvas id="fireflies" aria-hidden="true"></canvas>
+
+<!-- ============ SIDE NAVIGATION ============ -->
+<nav class="side-nav" aria-label="Navegación de la historia">
+  <ul>
+    <li><a href="#hero" data-label="Inicio" class="active"></a></li>
+    <li><a href="#encuentro" data-label="El encuentro"></a></li>
+    <li><a href="#vinculo" data-label="El vínculo"></a></li>
+    <li><a href="#galeria" data-label="Momentos"></a></li>
+    <li><a href="#secretos" data-label="Secretos"></a></li>
+    <li><a href="#para-ti" data-label="Para ti"></a></li>
+    <li><a href="#final" data-label="Manada"></a></li>
+  </ul>
+</nav>
+
+<!-- ============ MUSIC TOGGLE ============ -->
+<button class="music-toggle" id="musicToggle" aria-label="Reproducir música">
+  <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+</button>
+<audio id="bgAudio" loop preload="none">
+  <source src="swimming.mp3" type="audio/mpeg">
+  Tu navegador no soporta audio HTML5.
+</audio>
+
+<!-- ============ HERO ============ -->
+<header id="hero" class="hero">
+  <div class="hero-sky"></div>
+  <div class="hero-sun"></div>
+  <div class="hero-stars" id="heroStars"></div>
+  <div class="mtn mtn-back"></div>
+  <div class="mtn mtn-mid"></div>
+  <div class="mtn mtn-front"></div>
+
+  <svg class="hero-horses" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <g class="horse-silhouette horse-left">
+      <path d="M120 260 C110 220 100 200 95 180 C90 155 100 130 125 118 C118 100 122 82 138 72 C130 60 135 45 150 40 C165 35 178 45 180 60 C195 55 210 62 215 78 C232 80 245 95 245 115 C260 120 268 138 260 155 C275 165 278 185 265 198 L255 260 L235 258 L238 205 C225 210 210 208 200 198 L195 260 L175 258 L182 200 C165 205 148 198 140 182 L132 260 Z" fill="currentColor"/>
+    </g>
+    <g class="horse-silhouette horse-right">
+      <path d="M880 260 C890 220 900 200 905 180 C910 155 900 130 875 118 C882 100 878 82 862 72 C870 60 865 45 850 40 C835 35 822 45 820 60 C805 55 790 62 785 78 C768 80 755 95 755 115 C740 120 732 138 740 155 C725 165 722 185 735 198 L745 260 L765 258 L762 205 C775 210 790 208 800 198 L805 260 L825 258 L818 200 C835 205 852 198 860 182 L868 260 Z" fill="currentColor"/>
+    </g>
+  </svg>
+
+  <div class="hero-content">
+    <p class="eyebrow">una historia del cañón salvaje</p>
+    <h1 class="hero-title">
+      <span class="word">Spirit</span>
+      <span class="amp">&amp;</span>
+      <span class="word">Lluvia</span>
+    </h1>
+    <p class="hero-sub">Dos corazones indomables que aprendieron<br>que el amor nunca fue una jaula.</p>
+    <a href="#encuentro" class="scroll-cue" aria-label="Bajar a la historia">
+      <span>desciende al río</span>
+      <svg width="20" height="30" viewBox="0 0 20 30"><path d="M10 2 V26 M10 26 L3 19 M10 26 L17 19" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ EL ENCUENTRO ============ -->
+  <section id="encuentro" class="story-section">
+    <div class="story-grain"></div>
+    <div class="story-inner">
+      <span class="section-tag reveal-up">01 — el río</span>
+      <h2 class="story-title reveal-up">El primer encuentro <br><em>no fue un flechazo.</em></h2>
+      <div class="story-grid">
+        <div class="story-text reveal-up">
+          <p>Spirit no conocía otra ley que la del viento. Cuando el ejército lo encerró, vio en cada humano —y en cada caballo que los servía— una jaula con forma distinta.</p>
+          <p>Por eso, al ver a Lluvia atada junto a Little Creek, hizo lo único que su instinto le permitía: <em>intentó liberarla</em>. Pero ella no huyó. Lo enfrentó.</p>
+          <p class="whisper type-line">— No todo lo atado está roto —parecía decirle con los ojos.</p>
+          <p>Ese primer choque de miradas no fue romance todavía. Fue el principio de una pregunta que Spirit jamás se había hecho: <em>¿y si la libertad y el vínculo no son enemigos?</em></p>
+        </div>
+        <figure class="story-photo tilt-card reveal-up" data-delay="1">
+          <img src="encuentro.jpg" alt="Spirit y Lluvia frente a frente junto al río" loading="lazy">
+          <figcaption>junto al río, dos mundos se rozaron por primera vez</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CUOTAS ROTATIVAS ============ -->
+  <section class="quotes-section" aria-label="Frases de la historia">
+    <div class="quote-rotator" id="quoteRotator">
+      <blockquote class="quote active" data-index="0">“La libertad no está en no tener lazos, sino en que los lazos sean elección.”</blockquote>
+      <blockquote class="quote" data-index="1">“Spirit no se dejó montar jamás. Pero sí se dejó acompañar.”</blockquote>
+      <blockquote class="quote" data-index="2">“El cañón enseña que el viento solo se dobla ante quien lo respeta.”</blockquote>
+      <span class="quote-dots" id="quoteDots"></span>
+    </div>
+  </section>
+
+  <!-- ============ EL VÍNCULO (scroll-driven) ============ -->
+  <section id="vinculo" class="bond-section">
+    <div class="bond-sticky">
+      <svg class="bond-svg" viewBox="0 0 1000 500" aria-hidden="true">
+        <g id="bondSpirit" class="bond-horse">
+          <ellipse cx="0" cy="0" rx="46" ry="58" fill="var(--sunset-clay)"/>
+          <ellipse cx="-34" cy="-46" rx="18" ry="24" fill="var(--sunset-clay)"/>
+          <path d="M-40 -60 Q -70 -85 -60 -110 Q -45 -95 -34 -76" fill="var(--canyon-night)" opacity="0.85"/>
+        </g>
+        <g id="bondLluvia" class="bond-horse">
+          <ellipse cx="0" cy="0" rx="42" ry="54" fill="var(--lluvia-cream)"/>
+          <ellipse cx="32" cy="-44" rx="16" ry="22" fill="var(--lluvia-cream)"/>
+          <path d="M38 -58 Q 66 -80 58 -104 Q 44 -90 32 -72" fill="#caa15a" opacity="0.9"/>
+        </g>
+        <path id="bondHeart" class="bond-heart" d="M0,20 C -20,-5 -55,-5 -55,25 C -55,55 -20,70 0,95 C 20,70 55,55 55,25 C 55,-5 20,-5 0,20 Z" fill="none" stroke="var(--sunset-gold)" stroke-width="3"/>
+      </svg>
+      <div class="bond-copy">
+        <span class="section-tag light">02 — el vínculo</span>
+        <h2 class="bond-title">Sigue bajando.<br>Míralos elegirse.</h2>
+        <p class="bond-hint">el desplazamiento dibuja su historia</p>
+      </div>
+    </div>
+    <div class="bond-scroller">
+      <p class="bond-step" data-step="0">Cuando el ejército decide cruzar el río con la manada capturada, Spirit tiene una sola oportunidad de huir solo.</p>
+      <p class="bond-step" data-step="1">En cambio, se arriesga por Little Creek y por Lluvia. Por primera vez, antepone a otros sobre su propia libertad.</p>
+      <p class="bond-step" data-step="2">Lluvia deja de verlo como una amenaza. Empieza a caminar a su lado, no delante ni detrás.</p>
+      <p class="bond-step" data-step="3">Y entonces, sin anunciarlo, sus caminos se cruzan del todo: <em>la confianza se convierte en elección.</em></p>
+    </div>
+  </section>
+
+  <!-- ============ GALERÍA DE MOMENTOS ============ -->
+  <section id="galeria" class="gallery-section">
+    <div class="section-head reveal-up">
+      <span class="section-tag">03 — momentos</span>
+      <h2 class="story-title">Toca cada instante<br><em>para descubrir lo que guarda.</em></h2>
+      <p class="section-hint">tres estampas, tres capas de su historia</p>
+    </div>
+    <div class="gallery-grid">
+      <button class="flip-card reveal-up" data-delay="0" aria-label="Ver momento: el saludo">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="encuentro.jpg" alt="Spirit y Lluvia nariz con nariz">
+            <span class="flip-label">el saludo</span>
+          </div>
+          <div class="flip-back">
+            <p>Los caballos se saludan hocico con hocico para reconocer el aliento. Entre Spirit y Lluvia, ese gesto dejó de ser instinto de manada y se volvió costumbre de dos.</p>
+          </div>
+        </div>
+      </button>
+      <button class="flip-card reveal-up" data-delay="1" aria-label="Ver momento: el galope compartido">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="galope.jpg" alt="Spirit y Lluvia galopando juntos">
+            <span class="flip-label">el galope</span>
+          </div>
+          <div class="flip-back">
+            <p>Correr ya no era escapar de algo. Era llegar hacia alguien. En el galope compartido, Spirit descubrió que la velocidad más honesta es la que se corre acompañado.</p>
+          </div>
+        </div>
+      </button>
+      <button class="flip-card reveal-up" data-delay="2" aria-label="Ver momento: el corazón">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="corazon.jpg" alt="Spirit y Lluvia formando un corazón con sus cuellos">
+            <span class="flip-label">el vínculo</span>
+          </div>
+          <div class="flip-back">
+            <p>Sin quererlo, sus cuellos dibujan lo que ninguno de los dos sabía nombrar todavía: que ser libres, juntos, también es una forma de hogar.</p>
+          </div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ SECRETOS DEL CAÑÓN ============ -->
+  <section id="secretos" class="secrets-section">
+    <div class="secrets-sky"></div>
+    <div class="section-head reveal-up light">
+      <span class="section-tag light">04 — secretos del cañón</span>
+      <h2 class="story-title light">Bajo estas estrellas<br><em>se esconden sus promesas.</em></h2>
+      <p class="section-hint light">toca las luciérnagas para descubrirlas — hay más de las que ves</p>
+    </div>
+    <div class="secrets-field" id="secretsField"></div>
+    <div class="secret-toast" id="secretToast" role="status" aria-live="polite"></div>
+  </section>
+
+<!-- ============ PARA TI (mini carta) ============ -->
+  <section id="para-ti" class="letter-section">
+    <div class="letter-inner reveal-up">
+      <span class="section-tag">05 — para ti</span>
+      <h2 class="story-title">Para Alexandra<br><em>mi eterna e inolvidable.</em></h2>
+      <div class="mini-letter" id="miniLetter">
+        <div class="mini-letter-head">
+          <span>♥</span>
+          <p>bajo la luna del cañón</p>
+        </div>
+        <div class="mini-letter-body">
+          <p class="letter-para"><strong>I.</strong> Hay amores que no entienden de calendarios ni de ausencias, que no se borran con el paso estricto de los meses ni se apagan porque el mundo siga girando en otra dirección. Lo mío por ti, Alexandra, no fue un capítulo breve ni una estación pasajera; fue un incendio dulce, una arquitectura de recuerdos donde cada piedra lleva grabado tu nombre de forma definitiva.</p>
+          <p class="letter-para">Te amo con la fuerza viva de quien conoce el principio pero ignora el final, con la certeza de que fuiste, eres y serás el refugio más puro que alguna vez me cobijó el alma. No importa dónde estés, ni con quién cruces hoy la calle, ni qué nuevos paisajes pinten tus ojos: el lugar que ocupas en mi pecho sigue intacto, sagrado e inalcanzable.</p>
+          <p class="letter-para"><strong>II.</strong> Aún guardo en el aire el eco de tus risas y tus gestos pequeños, la manera exacta en que tu presencia iluminaba el espacio más simple, esos momentos compartidos donde el tiempo no tenía prisa. Fuiste el universo donde aprendí a sentir sin reservas, la persona por la que valía la pena soñar en grande, construir detalles de la nada y entregar el corazón entero, sin guardarse un solo latido, sin medir las consecuencias.</p>
+          <p class="letter-para">Te amé en el ayer más cercano y te amo en este presente callado, donde la distancia física es solo un detalle sin importancia frente a la inmensidad de todo lo que dejó tu paso por mi vida. Eres la poesía que no se desgasta, la luz que no se apaga, el nombre que siempre vuelve cuando busco lo más real que he conocido.</p>
+          <p class="letter-para"><strong>III.</strong> Hoy miro hacia adelante y veo horizontes llenos de bruma y de cambio. Tal vez el año que viene el destino me lleve por caminos de uniforme y disciplina, tal vez el viento me empuje lejos, muy lejos de estas calles conocidas, hacia lugares donde las noches sean distintas y la vida me exija otra piel. Pero antes de marcharme, antes de que el mapa cambie o el deber me reclame, necesitaba dejar este testimonio grabado en el código y en la tierra.</p>
+          <p class="letter-para">No sé qué pase mañana, ni qué giros dé la vida en sus vueltas impredecibles; no sé si el tiempo vuelva a cruzar nuestros pasos o si este sea el eco definitivo. Pero si la distancia se vuelve infranqueable y los kilómetros se multiplican, quiero que sepas que me iré llevando tu recuerdo como el escudo más fuerte, como el amuleto que me recuerde que fui capaz de amar hasta el límite de mis fuerzas.</p>
+          <p class="letter-para"><strong>IV.</strong> Esta página no es un reclamo ni una cadena para el futuro; es un monumento a lo que fuiste y a lo que representas. Un rincón del universo digital donde el amor que te tengo no envejece, donde tu nombre sigue siendo sinónimo de algo supremo y eterno. Si alguna vez la vida te pesa o el silencio se hace demasiado grande, vuelve a estas líneas y recuerda que en algún lugar del mundo, sin importar la distancia, las fronteras o el uniforme que lleve puesto, hay alguien que te amó con toda el alma y te sigue amando hoy, alguien para quien siempre serás el amor de su vida, su eterna e inolvidable Alexandra.</p>
+        </div>
+        <div class="mini-letter-foot">
+          <span>con todo mi corazón</span>
+          <span class="mini-heartbeat">♥</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL ============ -->
+  <section id="final" class="final-section">
+    <div class="final-content reveal-up">
+      <span class="section-tag light">06 — la manada</span>
+      <h2 class="final-title">Volvieron a casa.<br><em>Los dos.</em></h2>
+      <p class="final-copy">Al final, Spirit no eligió entre libertad y amor. Elige las dos cosas, con Lluvia galopando a su lado hacia la manada. Esa fue su verdadera indomabilidad: <em>la de un corazón que se quedó por elección, no por cerca.</em></p>
+      <button class="replay-btn" id="replayBtn">volver al principio ↑</button>
+    </div>
+    <div class="final-horses" aria-hidden="true">🐎</div>
+  </section>
+
+</main>
+
+<div class="heart-layer" id="heartLayer" aria-hidden="true"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
